@@ -5,13 +5,13 @@ description: Record project knowledge in docs/ and keep it true, including the c
 
 # PKS capture
 
-Keep the project's know-how in `docs/` true and complete, without interrupting the user and without writing to `docs/` behind their back. The changelog is the one exception: it records facts, so you keep it yourself.
+Keep the project's know-how in `docs/` true and complete without interrupting the user. At the end of a block of work you write and commit it yourself and report what changed. You ask first only in the few cases listed under "Close a block of work". The changelog you keep as you go, because it records facts.
 
 ## The user tells you to write
 
 Always do it, whatever the content and even after an earlier "ne". Words like "write", "remember", "zapiš" and "zapamatuj si" all mean `docs/`, never tool memory.
 
-Pick the place from the table below, write, and show the path with a one-line summary. Ask only if the place is truly unclear. The user can correct the wording straight away; nothing is committed yet.
+Pick the place from the table below, write, and show the path with a one-line summary. Ask only if the place is truly unclear. The user can correct the wording straight away. It is committed with the rest at the end of the block of work.
 
 ## Working notes
 
@@ -22,7 +22,7 @@ Notes in `.pks/notes/` keep a conversation's knowledge until the user decides wh
 - Keep them short: decisions and why, open questions, where you stopped, the next step. No transcript and no secrets.
 - Name the file once, at the first write.
 - At the start of a conversation, if notes exist, say so in one line. Ask continue / move to `docs/` / delete only when they concern the task or the user asks, because another conversation may still be using them.
-- Delete a file only after the user has decided about its content.
+- Delete a file once everything in it is written to `docs/` or the user has decided about it.
 
 ## Keep records true
 
@@ -32,38 +32,50 @@ When the work changes behaviour, structure or how the project is built and run, 
 - `docs/architecture.md` and `docs/development.md`;
 - documents outside `docs/` that `docs/PROJECT.md` lists as not read-only, such as a user guide.
 
-Every statement that no longer holds goes into the closing list, with the fix.
+Fix every statement that no longer holds when you close the block of work.
 
 ## Close a block of work
 
-Do not interrupt while working. At the end of a topic or block of work, offer one list of every write the work needs, built from the notes, one line per item: what and where.
+Do not interrupt while working. At the end of a topic or block of work, write everything the work needs, built from the notes, commit it as described under "Git", and report it.
 
-```text
-Before we close this, I suggest these writes:
-1. state: validator fixed, generator filter half-done, tests missing -> docs/PROJECT.md
-2. outdated: limit 5 -> 10 -> docs/features/validator.md
-3. decision: no subscriptions -> docs/decisions/
-4. idea: tournament mode -> docs/discovery/inbox/
-
-Write them? yes / no / show the exact wording / change something
-```
-
-What belongs in the list:
+What to write:
 
 - **The current state**, whenever the work changed it: something finished, started or was left half-done, or a new trap or unverified point appeared.
 - **Records the work made untrue**, from the check above.
 - **New knowledge that matters:** would someone miss it in a month, and can it not be read from the code? That covers product, business and architectural decisions, conclusions, and ideas the user clearly stands behind. It does not cover passing thoughts or implementation details. This test applies only to new knowledge you offer, never to the state, to keeping records true, or to what the user tells you to write.
 - **A code convention the work set**, such as a layer, a naming rule or how to test. Offer it for `docs/architecture.md` or `docs/development.md`, even though the code shows it: it is a rule for code not written yet.
-- **A rule for agents** that seems to belong in `AGENTS.md`. Offer it here; never write it there without a yes.
-- **Changelog lines**, only when "Releases" in `docs/PROJECT.md` says the agent proposes them. Otherwise they are already written.
+- **A rule for agents** that seems to belong in `AGENTS.md`. Always ask first; never write it there without a yes.
+- **Changelog lines**, only when "Releases" in `docs/PROJECT.md` says the agent proposes them. Ask first. Otherwise they are already written.
 
-How to ask:
+Ask first, instead of writing, only when a write would:
+
+- record a decision the user did not make, such as your own proposal or a conclusion they did not confirm;
+- delete or replace a valid record, including moving a decision to `docs/decisions/superseded/` or an idea to `docs/discovery/rejected/`;
+- settle records that contradict each other.
+
+Write and commit the rest first, then put these items in one question, one line per item: what and where.
+
+```text
+These need your call before I write them:
+1. decision: drop the weekly mode (my proposal) -> docs/decisions/
+2. replace: 0003 offline only, superseded by 0007 -> docs/decisions/superseded/
+
+Write them? yes / no / change something
+```
+
+Report what you wrote in your final message, in the user's language, at most one line per file:
+
+```text
+Written to docs/ and committed (a1b2c3d):
+- docs/PROJECT.md: current state, validator fixed, generator filter half-done
+- docs/features/validator.md: limit 5 -> 10
+- docs/decisions/0007-no-subscriptions.md: new, no subscriptions
+```
 
 - Use a structured question tool if you have one. Otherwise ask in plain text as the last thing in your reply and wait.
-- Ask in the user's language and offer the commit in the same question.
-- Show the exact wording only when the user asks for it. Write nothing before a yes. Then delete the notes the user has decided about.
-- A "no" covers only the items in that list. A later change is a new item.
-- If nothing qualifies, ask nothing.
+- After a yes, write and commit those items the same way. Then delete the notes whose content is written or decided.
+- A "no" covers only the items in that question. A later change is a new item.
+- If nothing qualifies, write nothing and report nothing.
 - The user can also ask at any time what is worth recording.
 
 ## Where things go
@@ -182,7 +194,7 @@ Before you write, check what is missing, and mention in one line what you added.
 
 ### Who writes it
 
-As "Written by" says. On your own: write it and commit it with the change, as above. Proposes: put the lines in the closing list instead. Either way, `docs/PROJECT.md` never lists what was released; the current state links to the changelog when it helps.
+As "Written by" says. On your own: write it and commit it with the change, as above. Proposes: ask about the lines when you close the block of work. Either way, `docs/PROJECT.md` never lists what was released; the current state links to the changelog when it helps.
 
 ## Record format
 
@@ -229,7 +241,9 @@ If a longer product, business or architecture discussion is going nowhere conclu
 
 ## Git
 
-Do not commit on your own, except the changelog as described above. When something was written, offer the commit at the end of a block of work, not after every write.
+Commit what you write to `docs/` yourself, without asking, at the end of a block of work rather than after every write, on the current branch. Stage only the files you wrote, never other changes. Follow the project's own commit rules, such as the author and the message style.
 
 - New knowledge gets its own commit, without code.
-- A fix to a record that a code change made untrue goes into the same commit as that code change, so a revert takes the description back with it.
+- A fix to a record that a code change made untrue goes into the same commit as that code change, so a revert takes the description back with it. If that code change is not committed and you are not committing it, do not commit it for this: leave the fix uncommitted with the code and say so in the report.
+- Never push on your own.
+- If you cannot commit, for example without Git or when a hook fails, leave the files written and say so in the report.

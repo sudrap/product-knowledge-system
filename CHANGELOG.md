@@ -2,6 +2,14 @@
 
 Mark a version that changes the `docs/` structure with `[docs-structure]`. `pks update` then tells people to run `pks-setup`.
 
+## 1.10.0
+
+The agent now writes `docs/` at the end of a block of work on its own, without asking.
+
+- It writes the current state, records the work made untrue and new knowledge that matters, commits them, and says in its final message what changed where, at most one line per file. Only the files it wrote go into the commit, knowledge gets its own commit without code, and nothing is pushed.
+- It asks first only before recording a decision you did not make, deleting or replacing a valid record, or settling records that contradict each other. The option to show the exact wording is gone.
+- A fix to a record that an uncommitted code change made untrue stays uncommitted with that code, so they can still go into one commit.
+
 ## 1.9.0
 
 [docs-structure] Projects updated to 1.8.0 did not start keeping a changelog: `pks update` never touches `docs/`, so they got neither `docs/changelog.md` nor the "Releases" section, and nothing told them to run `pks-setup`.

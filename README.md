@@ -51,7 +51,7 @@ Just work. Ask for `/pks-help` or `$pks-help` any time.
 - **At the start** of a conversation the agent reads `docs/PROJECT.md`, including where the work stands, and tells you about unfinished notes from an earlier conversation.
 - **While working** it checks the related records in `docs/` first, reads `docs/architecture.md` and `docs/development.md` before it writes or changes code, and keeps notes in `.pks/notes/`, outside Git, so nothing is lost if the conversation ends.
 - **When something is merged** into the main branch, the agent adds a line to the changelog, and when a release goes out, it moves those lines under the new version with its builds, date and commit. If one platform ships first, what still waits for the other stays marked. You decide in `pks-setup`, or at the first merge, what counts as a release (a TestFlight build, a published package, a tag, every deployment) and whether the agent writes the changelog on its own, recommended because it only records facts, or only proposes it.
-- **At the end** of a block of work it offers one list of writes: where the work now stands, records the work made untrue, and anything important. Apart from the changelog, nothing goes to `docs/` without your yes.
+- **At the end** of a block of work it writes what the work needs to `docs/` and commits it: where the work now stands, records the work made untrue, and anything important. Its last message says what changed where, one line per file. It asks first only before recording a decision you did not make, deleting or replacing a valid record, or settling records that contradict each other.
 - **"Let's brainstorm"** starts `pks-brainstorm`: one question at a time, with notes in `.pks/notes/`, so you can continue in another conversation. At the end you decide what goes to `docs/`, and the notes are deleted.
 - **"Run an audit"** and **"go through the inbox"** run `pks-audit`, only when you ask.
 
@@ -93,7 +93,7 @@ Skills named `pks-*` belong to PKS and `pks update` replaces them. Put your own 
 
 ## Limits
 
-- The rule and skills are instructions for agents, not technical locks. Agents can miss something or ask more than needed. Everything they write stays uncommitted until you decide, so you can review it in Git.
+- The rule and skills are instructions for agents, not technical locks. Agents can miss something or ask more than needed. What they write to `docs/` is committed separately from code, so you can review it in Git and revert it.
 - Each project has its own copy of the skills and its own version.
 
 ## Contribute

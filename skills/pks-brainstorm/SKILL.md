@@ -59,7 +59,7 @@ A suggestion counts as accepted only when the user agreed to it.
 The brainstorm ends when the user says so. When the branches seem covered, ask whether anything is left.
 
 1. Reread the notes and resolve contradictions with the user.
-2. List what came out and ask once, as in `pks-capture`: yes / no / add something. Offer only `[user]` and `[agent, accepted]` points. Mark `[agent, open]` points clearly if you mention them.
+2. List what came out, one line per item, and ask once: yes / no / add something. Offer only `[user]` and `[agent, accepted]` points. Mark `[agent, open]` points clearly if you mention them.
 3. Write what the user approved, using the record format in `pks-capture`, including its file header:
    - ideas and conclusions to `docs/discovery/`, with what is still open;
    - firm decisions to `docs/decisions/`, tentative ones to `docs/decisions/proposed/`;
